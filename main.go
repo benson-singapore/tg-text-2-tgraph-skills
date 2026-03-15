@@ -57,13 +57,13 @@ func processInlineFormatting(text string) []interface{} {
 	var result []interface{}
 	lastEnd := 0
 
-	// 定义格式化模式
+	// 定义格式化模式 - 使用 Go 支持的正则表达式
 	patterns := []struct {
 		regex   *regexp.Regexp
 		tagType string
 	}{
 		{regexp.MustCompile(`\*\*([^\*]+)\*\*`), "strong"},
-		{regexp.MustCompile(`(?m)(?<!\*)\*([^\*]+)\*(?!\*)`), "em"},
+		{regexp.MustCompile(`\*([^\*]+)\*`), "em"},
 		{regexp.MustCompile(`\[([^\]]+)\]\(([^\)]+)\)`), "link"},
 	}
 
